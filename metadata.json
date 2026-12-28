@@ -1,0 +1,8 @@
+{
+  "name": "Our Little Universe",
+  "description": "A cinematic dark red romantic memory scrapbook, timeline, love letter, quiz, and live relationship timer.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

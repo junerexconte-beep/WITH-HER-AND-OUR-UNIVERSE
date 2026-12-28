@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "UniverseState": {
+      "title": "UniverseState",
+      "description": "Shared real-time state for a couple's private universe synced via hashed secret room code.",
+      "type": "object",
+      "properties": {
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 64 },
+        "settings": { "type": "object" },
+        "albums": { "type": "array" },
+        "story": { "type": "array" },
+        "reasons": { "type": "array" },
+        "galaxy": { "type": "array" },
+        "letter": { "type": "object" },
+        "secret": { "type": "object" },
+        "photoOrder": { "type": "array" },
+        "deletedPhotoIds": {
+          "type": "array",
+          "description": "IDs of explicitly deleted synced photos so deletions propagate safely across devices."
+        },
+        "bucketList": {
+          "type": "array",
+          "description": "Shared couple bucket list and date ideas tracker entries."
+        },
+        "timeCapsules": {
+          "type": "array",
+          "description": "Date-locked love capsules with countdown reveals synced between partners."
+        },
+        "dailyPrompts": {
+          "type": "array",
+          "description": "Synced daily couple prompt responses keyed by date."
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Synced aggregate heart reaction counts keyed by memory id (photo:<id> or story:<id>)."
+        },
+        "quizQuestions": {
+          "type": "array",
+          "description": "Shared couple trivia questions synced across partner devices."
+        },
+        "quizScores": {
+          "type": "array",
+          "description": "Recent synced relationship quiz score entries."
+        },
+        "partnerMoods": {
+          "type": "object",
+          "description": "Live mood emoji and short status note keyed by partner clientId."
+        },
+        "stickers": {
+          "type": "array",
+          "description": "Placed glowing heart, rose, and starlight stickers positioned across chapter pages."
+        },
+        "milestones": {
+          "type": "array",
+          "description": "Custom anniversary milestones and countdown targets synced across partner devices."
+        },
+        "lovePing": {
+          "type": "object",
+          "description": "Latest one-tap Thinking of You heart pulse payload { at, by, sender }."
+        }
+      },
+      "required": ["updatedAt", "updatedBy"]
+    },
+    "SharedPhoto": {
+      "title": "SharedPhoto",
+      "description": "Compressed polaroid preview synced inside a private couple room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "caption": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 650 },
+        "sticker": { "type": "string", "maxLength": 32 },
+        "album": { "type": "string", "maxLength": 80 },
+        "previewDataUrl": { "type": "string", "maxLength": 260000 },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "previewDataUrl", "updatedAt", "updatedBy"]
+    },
+    "LoveReply": {
+      "title": "LoveReply",
+      "description": "Short love-note reply posted under the Love Letter inside a private couple room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "author": { "type": "string", "maxLength": 48 },
+        "text": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "author", "text", "createdAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/universes/{roomId}": {
+      "schema": { "$ref": "#/entities/UniverseState" },
+      "description": "Private couple universe document addressed by SHA-256 derived secret room code."
+    },
+    "/universes/{roomId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/SharedPhoto" },
+      "description": "Compressed polaroid photo previews synced across partner devices."
+    },
+    "/universes/{roomId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/LoveReply" },
+      "description": "Love-note replies beneath the Love Letter."
+    }
+  }
+}

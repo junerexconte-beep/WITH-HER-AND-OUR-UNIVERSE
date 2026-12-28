@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isValidRoomId(roomId) {
+      return roomId is string
+        && roomId.size() >= 16
+        && roomId.size() <= 80
+        && roomId.matches('^room_[a-f0-9]+$');
+    }
+
+    function isValidDocId(docId) {
+      return docId is string
+        && docId.size() >= 1
+        && docId.size() <= 80
+        && docId.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    function isValidLovePing(ping) {
+      return ping is map
+        && ping.keys().hasAll(['at', 'by'])
+        && ping.keys().hasOnly(['at', 'by', 'sender'])
+        && ping.at is string && ping.at.size() <= 64
+        && ping.by is string && ping.by.size() <= 64
+        && (!('sender' in ping) || (ping.sender is string && ping.sender.size() <= 48));
+    }
+
+    function isValidUniversePayload(data) {
+      return data.keys().hasAll(['updatedAt', 'updatedBy'])
+        && data.keys().hasOnly([
+          'updatedAt',
+          'updatedBy',
+          'settings',
+          'albums',
+          'story',
+          'reasons',
+          'galaxy',
+          'letter',
+          'secret',
+          'photoOrder',
+          'deletedPhotoIds',
+          'bucketList',
+          'timeCapsules',
+          'dailyPrompts',
+          'reactions',
+          'quizQuestions',
+          'quizScores',
+          'partnerMoods',
+          'stickers',
+          'milestones',
+          'lovePing'
+        ])
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 64
+        && (!('settings' in data) || (data.settings is map && data.settings.size() <= 60))
+        && (!('albums' in data) || isBoundedList(data.albums, 40))
+        && (!('story' in data) || isBoundedList(data.story, 120))
+        && (!('reasons' in data) || isBoundedList(data.reasons, 120))
+        && (!('galaxy' in data) || isBoundedList(data.galaxy, 120))
+        && (!('letter' in data) || (data.letter is map && data.letter.size() <= 10))
+        && (!('secret' in data) || (data.secret is map && data.secret.size() <= 10))
+        && (!('photoOrder' in data) || isBoundedList(data.photoOrder, 300))
+        && (!('deletedPhotoIds' in data) || isBoundedList(data.deletedPhotoIds, 300))
+        && (!('bucketList' in data) || isBoundedList(data.bucketList, 120))
+        && (!('timeCapsules' in data) || isBoundedList(data.timeCapsules, 60))
+        && (!('dailyPrompts' in data) || isBoundedList(data.dailyPrompts, 120))
+        && (!('reactions' in data) || (data.reactions is map && data.reactions.size() <= 300))
+        && (!('quizQuestions' in data) || isBoundedList(data.quizQuestions, 60))
+        && (!('quizScores' in data) || isBoundedList(data.quizScores, 40))
+        && (!('partnerMoods' in data) || (data.partnerMoods is map && data.partnerMoods.size() <= 12))
+        && (!('stickers' in data) || isBoundedList(data.stickers, 150))
+        && (!('milestones' in data) || isBoundedList(data.milestones, 60))
+        && (!('lovePing' in data) || isValidLovePing(data.lovePing));
+    }
+
+    function isValidSharedPhoto(data, photoId) {
+      return data.keys().hasAll(['id', 'previewDataUrl', 'updatedAt', 'updatedBy'])
+        && data.keys().hasOnly([
+          'id',
+          'caption',
+          'date',
+          'description',
+          'sticker',
+          'album',
+          'previewDataUrl',
+          'createdAt',
+          'updatedAt',
+          'updatedBy'
+        ])
+        && data.id == photoId
+        && data.previewDataUrl is string
+        && data.previewDataUrl.size() <= 260000
+        && data.previewDataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,.*$')
+        && (!('caption' in data) || (data.caption is string && data.caption.size() <= 120))
+        && (!('date' in data) || (data.date is string && data.date.size() <= 60))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 650))
+        && (!('sticker' in data) || (data.sticker is string && data.sticker.size() <= 32))
+        && (!('album' in data) || (data.album is string && data.album.size() <= 80))
+        && (!('createdAt' in data) || data.createdAt is number)
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 64;
+    }
+
+    function isValidLoveReply(data, replyId) {
+      return data.keys().hasAll(['id', 'author', 'text', 'createdAt', 'updatedBy'])
+        && data.keys().hasOnly(['id', 'author', 'text', 'createdAt', 'updatedBy'])
+        && data.id == replyId
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 48
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 500
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 64;
+    }
+
+    // Read-only health check path used by startup testConnection()
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // Secret couple room documents: cannot be listed/enumerated.
+    match /universes/{roomId} {
+      allow list: if false;
+      allow get: if isValidRoomId(roomId);
+      allow create: if isValidRoomId(roomId) && isValidUniversePayload(request.resource.data);
+      allow update: if isValidRoomId(roomId) && isValidUniversePayload(request.resource.data);
+      allow delete: if false;
+
+      match /photos/{photoId} {
+        allow get, list: if isValidRoomId(roomId);
+        allow create: if isValidRoomId(roomId) && isValidDocId(photoId) && isValidSharedPhoto(request.resource.data, photoId);
+        allow update: if isValidRoomId(roomId) && isValidDocId(photoId) && isValidSharedPhoto(request.resource.data, photoId);
+        allow delete: if isValidRoomId(roomId) && isValidDocId(photoId);
+      }
+
+      match /replies/{replyId} {
+        allow get, list: if isValidRoomId(roomId);
+        allow create: if isValidRoomId(roomId) && isValidDocId(replyId) && isValidLoveReply(request.resource.data, replyId);
+        allow update: if isValidRoomId(roomId) && isValidDocId(replyId) && isValidLoveReply(request.resource.data, replyId);
+        allow delete: if isValidRoomId(roomId) && isValidDocId(replyId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Our Little Universe</title>
+    <meta
+      name="description"
+      content="In a universe full of stars, somehow I found you. Our private cinematic romantic scrapbook, timeline, galaxy, music room, love letter, and memories."
+    />
+    <meta property="og:title" content="Our Little Universe" />
+    <meta
+      property="og:description"
+      content="In a universe full of stars, somehow I found you. A cinematic dark red romantic memory universe."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/src/assets/images/hero_cinematic_romance_1797587838866.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/src/assets/images/hero_cinematic_romance_1797587838866.jpg" />
+    <meta name="theme-color" content="#14040a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="OurUniverse" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Caveat:wght@500;600&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- First-Screen 4-Digit PIN Lock Screen (default code: 1129; configurable in Backup & Lock) -->
+    <div id="app-lock-overlay" class="app-lock-overlay" role="dialog" aria-modal="true" aria-labelledby="app-lock-title" hidden>
+      <div class="app-lock-card">
+        <div class="app-lock-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="16" y="28" width="32" height="24" rx="6" fill="rgba(163,21,48,0.35)" stroke="#f0c9b8" stroke-width="2" />
+            <path d="M22 28v-6a10 10 0 0 1 20 0v6" stroke="#f0c9b8" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M32 37.5c0 0-5.2-3.2-5.2-6.2a2.8 2.8 0 0 1 5.2-1.4 2.8 2.8 0 0 1 5.2 1.4c0 3-5.2 6.2-5.2 6.2z" fill="#f23c5c" />
+          </svg>
+        </div>
+        <p class="app-lock-eyebrow">Private Universe</p>
+        <h2 id="app-lock-title" class="app-lock-title">Enter 4-Digit Passcode</h2>
+        <p id="app-lock-hint" class="app-lock-hint" hidden></p>
+
+        <div id="app-lock-dots" class="app-lock-dots" aria-hidden="true">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <form id="app-lock-form" class="app-lock-form" autocomplete="off">
+          <input
+            type="password"
+            id="app-lock-input"
+            class="app-lock-input"
+            inputmode="numeric"
+            placeholder="••••"
+            maxlength="40"
+            aria-label="4-digit unlock passcode"
+          />
+          <p id="app-lock-error" class="app-lock-error" role="alert" hidden></p>
+          <button type="submit" id="app-lock-submit-btn" class="btn-enter-universe app-lock-submit" hidden>Unlock Our Universe</button>
+        </form>
+
+        <div class="app-lock-keypad" aria-label="4-digit number pad">
+          <button type="button" class="lock-key" data-lock-key="1">1</button>
+          <button type="button" class="lock-key" data-lock-key="2">2</button>
+          <button type="button" class="lock-key" data-lock-key="3">3</button>
+          <button type="button" class="lock-key" data-lock-key="4">4</button>
+          <button type="button" class="lock-key" data-lock-key="5">5</button>
+          <button type="button" class="lock-key" data-lock-key="6">6</button>
+          <button type="button" class="lock-key" data-lock-key="7">7</button>
+          <button type="button" class="lock-key" data-lock-key="8">8</button>
+          <button type="button" class="lock-key" data-lock-key="9">9</button>
+          <button type="button" class="lock-key is-util" data-lock-key="clear">C</button>
+          <button type="button" class="lock-key" data-lock-key="0">0</button>
+          <button type="button" class="lock-key is-util" data-lock-key="back" aria-label="Backspace">⌫</button>
+        </div>
+        <button type="button" id="app-lock-owner-reset-btn" class="app-lock-forgot-btn" hidden>
+          Forgot? Unlock with Owner Passcode
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle edge preview pill shown during horizontal mobile touch swipe -->
+    <div id="swipe-chapter-hint" class="swipe-chapter-hint" aria-hidden="true"></div>
+
+    <!-- 1. CINEMATIC INTRODUCTION CURTAIN -->
+    <div id="cinema-intro-overlay" class="cinema-intro-overlay" role="dialog" aria-modal="true" aria-label="Cinematic Introduction" hidden>
+      <canvas id="intro-petals-canvas" class="intro-petals-canvas" aria-hidden="true"></canvas>
+      <div class="cinema-intro-inner">
+        <p class="cinema-intro-eyebrow">A Private Story Written in Crimson &amp; Starlight</p>
+        <h2 id="cinema-intro-title" class="cinema-intro-title">OUR LITTLE UNIVERSE</h2>
+        <p id="cinema-intro-typewriter" class="cinema-intro-typewriter" aria-live="polite"></p>
+        <div class="cinema-intro-actions">
+          <button type="button" id="cinema-enter-btn" class="btn-enter-universe">
+            <span id="cinema-enter-label">Enter Our Universe</span>
+            <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ambient floating hearts, glowing stars & falling rose petals canvas -->
+    <canvas id="universe-canvas" aria-hidden="true"></canvas>
+    <!-- Custom page background layer (optional user upload) -->
+    <div id="page-bg-layer" class="page-bg-layer" aria-hidden="true"></div>
+    <!-- Subtle crimson-gold sheen played when opening a new chapter page -->
+    <div id="page-transition-veil" class="page-transition-veil" aria-hidden="true"></div>
+    <!-- Subtle cinema film grain texture overlay -->
+    <div class="film-grain-overlay" aria-hidden="true"></div>
+    <!-- Chapter progress dots rail -->
+    <nav id="chapter-progress-dots" class="chapter-progress-dots" aria-label="Chapter progress"></nav>
+    <!-- Offline indicator banner -->
+    <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
+      <span class="offline-dot" aria-hidden="true"></span>
+      <span>Offline mode — viewing saved memories</span>
+    </div>
+
+    <!-- Screen-wide blooming pulse wave for "Thinking of You" pings -->
+    <div id="thinking-pulse-overlay" class="thinking-pulse-overlay" aria-hidden="true" hidden>
+      <div class="thinking-pulse-ring ring-1"></div>
+      <div class="thinking-pulse-ring ring-2"></div>
+      <div class="thinking-pulse-ring ring-3"></div>
+      <div class="thinking-pulse-badge">
+        <span class="thinking-pulse-heart" aria-hidden="true">♥</span>
+        <span id="thinking-pulse-text" class="thinking-pulse-text">Thinking of you</span>
+      </div>
+    </div>
+
+    <!-- Subtle floating Edit button (top-left, hidden in User POV or while Owner Mode bar is open) -->
+    <button
+      type="button"
+      id="toggle-edit-btn"
+      class="floating-edit-btn"
+      aria-pressed="false"
+      title="Unlock Owner Mode to edit memories"
+    >
+      Edit
+    </button>
+
+    <!-- Subtle glowing pill shown ONLY when connected to a shared couple room -->
+    <div id="sync-room-pill-wrap" class="sync-room-pill-wrap" hidden>
+      <button
+        type="button"
+        id="sync-room-pill"
+        class="sync-room-pill"
+        aria-expanded="false"
+        aria-controls="sync-room-popover"
+        title="Connected shared room"
+      >
+        <span class="sync-pill-dot" aria-hidden="true"></span>
+        <span id="sync-pill-mood" class="sync-pill-mood" aria-hidden="true" hidden></span>
+        <span id="sync-pill-label" class="sync-pill-label">Synced</span>
+      </button>
+
+      <div id="sync-room-popover" class="sync-room-popover" role="menu" aria-label="Shared room quick actions" hidden>
+        <p id="sync-popover-room-name" class="sync-popover-title">Connected Room</p>
+
+        <div id="partner-mood-display" class="partner-mood-display" hidden>
+          <span id="partner-mood-emoji" class="partner-mood-emoji" aria-hidden="true">🥰</span>
+          <div class="partner-mood-copy">
+            <span id="partner-mood-heading" class="partner-mood-heading">Partner</span>
+            <span id="partner-mood-note" class="partner-mood-note"></span>
+            <span id="partner-mood-time" class="partner-mood-time"></span>
+          </div>
+        </div>
+
+        <form id="my-mood-form" class="my-mood-form">
+          <div class="mood-chip-row" role="group" aria-label="Pick your current mood">
+            <button type="button" class="mood-chip is-selected" data-mood-emoji="🥰" data-mood-label="Loving" title="Loving">🥰</button>
+            <button type="button" class="mood-chip" data-mood-emoji="😊" data-mood-label="Happy" title="Happy">😊</button>
+            <button type="button" class="mood-chip" data-mood-emoji="🥺" data-mood-label="Missing you" title="Missing you">🥺</button>
+            <button type="button" class="mood-chip" data-mood-emoji="☕" data-mood-label="Cozy" title="Cozy">☕</button>
+            <button type="button" class="mood-chip" data-mood-emoji="😴" data-mood-label="Sleepy" title="Sleepy">😴</button>
+            <button type="button" class="mood-chip" data-mood-emoji="✨" data-mood-label="Excited" title="Excited">✨</button>
+          </div>
+          <div class="my-mood-input-row">
+            <input
+              type="text"
+              id="my-mood-note-input"
+              class="my-mood-note-input"
+              maxlength="80"
+              placeholder="Short mood note..."
+              aria-label="Short mood status note"
+            />
+            <button type="submit" class="my-mood-save-btn">Set</button>
+          </div>
+        </form>
+
+        <button type="button" id="popover-thinking-btn" class="sync-popover-btn is-primary" role="menuitem">
+          <span aria-hidden="true">♥</span>
+          <span>Send &ldquo;Thinking of You&rdquo;</span>
+        </button>
+        <button type="button" id="popover-copy-link-btn" class="sync-popover-btn" role="menuitem">
+          <span>Copy Invite Link</span>
+        </button>
+        <button type="button" id="popover-qr-btn" class="sync-popover-btn" role="menuitem">
+          <span>Share Heart QR</span>
+        </button>
+        <button type="button" id="popover-dashboard-btn" class="sync-popover-btn" role="menuitem">
+          <span>Open Owner Dashboard</span>
+        </button>
+        <button type="button" id="popover-user-pov-btn" class="sync-popover-btn" role="menuitem">
+          <span>Preview User POV</span>
+        </button>
+        <button type="button" id="popover-install-btn" class="sync-popover-btn" role="menuitem" hidden>
+          <span>Install App to Home Screen</span>
+        </button>
+      </div>
+    </div>
+
+
+
+    <!-- Active Owner Mode Banner -->
+    <div id="edit-mode-bar" class="edit-mode-bar" hidden>
+      <div class="edit-mode-bar-inner">
+        <span class="edit-mode-label">Owner Mode Unlocked — Changes save automatically</span>
+        <div class="edit-mode-bar-actions">
+          <button type="button" id="edit-bar-pov-btn" class="btn-subtle">
+            User POV
+          </button>
+          <button type="button" id="open-studio-btn" class="btn-subtle">
+            Owner Dashboard
+          </button>
+          <button type="button" id="done-editing-btn" class="btn-rose-solid">
+            Lock &amp; Exit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Floating Pill shown when previewing the partner / user POV -->
+    <div id="user-pov-banner" class="user-pov-banner" role="status" aria-live="polite" hidden>
+      <span class="user-pov-dot" aria-hidden="true"></span>
+      <span class="user-pov-label">User POV</span>
+      <button type="button" id="user-pov-lock-btn" class="user-pov-action-btn" title="Show the 4-digit PIN lock screen">
+        Lock
+      </button>
+      <button type="button" id="user-pov-replay-btn" class="user-pov-action-btn" title="Replay opening curtain from the beginning">
+        Replay Intro
+      </button>
+      <button type="button" id="user-pov-exit-btn" class="user-pov-exit-btn" title="Exit User POV preview">
+        Exit
+      </button>
+    </div>
+
+    <main>
+      <!-- 1. HOMEPAGE / CINEMATIC OPENING -->
+      <section id="hero" class="hero-section">
+        <div class="hero-backdrop-wrap" aria-hidden="true">
+          <img
+            id="hero-bg-img"
+            src="/src/assets/images/hero_cinematic_romance_1797587838866.jpg"
+            alt=""
+            class="hero-bg-img"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div id="hero-floating-polaroids" class="hero-floating-polaroids" aria-label="Floating memory polaroids"></div>
+
+        <div class="hero-content">
+          <p id="hero-kicker" class="hero-kicker">A Private Film of Us</p>
+          <h1 id="hero-title" class="hero-title">OUR LITTLE UNIVERSE</h1>
+          <p id="hero-subtitle" class="hero-subtitle">
+            "In a universe full of stars, somehow I found you."
+          </p>
+
+          <!-- Live Relationship Timer -->
+          <div class="timer-showcase" id="timer-showcase" aria-live="polite">
+            <div class="timer-header-row">
+              <span id="timer-label" class="timer-label">Every Second Since We Began</span>
+              <span class="timer-sep" aria-hidden="true">·</span>
+              <span id="timer-since-date" class="timer-since-date">Since Nov 29, 2026</span>
+            </div>
+            <div class="timer-grid" id="timer-grid">
+              <div class="timer-unit">
+                <span class="timer-value" id="t-years">00</span>
+                <span class="timer-unit-label">Years</span>
+              </div>
+              <span class="timer-colon" aria-hidden="true">:</span>
+              <div class="timer-unit">
+                <span class="timer-value" id="t-days">00</span>
+                <span class="timer-unit-label">Days</span>
+              </div>
+              <span class="timer-colon" aria-hidden="true">:</span>
+              <div class="timer-unit">
+                <span class="timer-value" id="t-hours">00</span>
+                <span class="timer-unit-label">Hours</span>
+              </div>
+              <span class="timer-colon" aria-hidden="true">:</span>
+              <div class="timer-unit">
+                <span class="timer-value" id="t-minutes">00</span>
+                <span class="timer-unit-label">Minutes</span>
+              </div>
+              <span class="timer-colon" aria-hidden="true">:</span>
+              <div class="timer-unit">
+                <span class="timer-value" id="t-seconds">00</span>
+                <span class="timer-unit-label">Seconds</span>
+              </div>
+            </div>
+            <p class="timer-anniversary-note" id="timer-anniversary-note"></p>
+            <div class="milestone-alert-banner" id="milestone-alert-banner" hidden></div>
+            <div class="milestone-countdown-grid" id="milestone-countdown-grid" aria-label="Upcoming relationship milestones"></div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-edit-inline edit-only" id="edit-hero-btn">
+              Edit Opening &amp; Timer
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE MEMORY SCRAPBOOK -->
+      <section id="gallery" class="section-block section-gallery">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <p class="section-eyebrow">Chapter I · Memory Scrapbook</p>
+              <h2 id="gallery-heading" class="section-title">Frames Held in Time</h2>
+              <p id="gallery-subheading" class="section-lead">
+                Upload your favorite photographs together, write down the stories behind them, add stickers, and drag to arrange your keepsake board.
+              </p>
+            </div>
+            <div class="section-actions">
+              <button type="button" id="open-keepsake-print-btn" class="btn-outline-rose">
+                Print Keepsake
+              </button>
+              <label for="photo-upload-input" class="btn-crimson">
+                <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span>Upload Photos</span>
+              </label>
+              <input
+                type="file"
+                id="photo-upload-input"
+                accept="image/*"
+                multiple
+                hidden
+              />
+            </div>
+          </div>
+
+          <div class="gallery-meta-strip">
+            <span id="gallery-count-text" class="meta-text">0 memories saved</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-text">Drag polaroids to reorder · Add decorative stickers · Click any frame to zoom</span>
+          </div>
+
+
+          <div id="gallery-category-filter-row" class="gallery-category-filter-row" role="tablist" aria-label="Photo albums"></div>
+
+          <!-- On This Day / Random Memory Spotlight -->
+          <article id="memory-spotlight-card" class="memory-spotlight-card" hidden aria-live="polite">
+            <div class="memory-spotlight-media" id="memory-spotlight-media">
+              <img id="memory-spotlight-img" src="" alt="" class="memory-spotlight-img" referrerpolicy="no-referrer" />
+            </div>
+            <div class="memory-spotlight-body">
+              <p id="memory-spotlight-eyebrow" class="memory-spotlight-eyebrow">Memory Spotlight</p>
+              <h3 id="memory-spotlight-title" class="memory-spotlight-title"></h3>
+              <p id="memory-spotlight-date" class="memory-spotlight-date"></p>
+              <p id="memory-spotlight-desc" class="memory-spotlight-desc"></p>
+              <div class="memory-spotlight-actions">
+                <button type="button" id="memory-spotlight-view-btn" class="btn-outline-rose btn-sm">Open Memory</button>
+                <button type="button" id="memory-spotlight-shuffle-btn" class="btn-subtle btn-sm">Shuffle Another</button>
+              </div>
+            </div>
+          </article>
+
+          <div id="photo-dropzone" class="photo-dropzone" tabindex="0" role="button" aria-label="Drop photos here or click to upload">
+            <div class="dropzone-inner">
+              <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <h3 class="dropzone-title">Add Your Actual Photographs</h3>
+              <p class="dropzone-text">
+                Select multiple photos from your phone or computer, or drag and drop them right here. Every photo is stored privately inside your browser.
+              </p>
+              <span class="btn-outline-rose">Choose Photos from Device</span>
+            </div>
+          </div>
+
+          <div id="polaroid-grid" class="polaroid-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3. REASONS WHY I CHOOSE YOU -->
+      <section id="reasons" class="section-block section-reasons">
+        <canvas id="reasons-dust-canvas" class="reasons-dust-canvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <p class="section-eyebrow">Chapter II · Reasons Why I Choose You</p>
+              <h2 id="reasons-heading" class="section-title">Reasons Why I Choose You</h2>
+              <p id="reasons-subheading" class="section-lead">
+                Open any crimson envelope to reveal one of the quiet reasons you mean everything to me.
+              </p>
+            </div>
+            <div class="section-actions">
+              <button type="button" id="add-reason-btn" class="btn-crimson edit-only">
+                <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span>Add Reason</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="reasons-grid" class="reasons-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 5. INTERACTIVE MEMORY GALAXY -->
+      <section id="galaxy" class="section-block section-galaxy">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <p class="section-eyebrow">Chapter III · Interactive Galaxy</p>
+              <h2 id="galaxy-heading" class="section-title">Our Memory Galaxy</h2>
+              <p id="galaxy-subheading" class="section-lead">
+                Click any glowing star in our night sky to revisit a moment written in light.
+              </p>
+            </div>
+            <div class="section-actions">
+              <button type="button" id="galaxy-connect-btn" class="btn-outline-rose btn-sm" aria-pressed="false">
+                <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 16.5L12 7.5l4.5 6.5M5 17a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zm5.5-10a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zm5 7.5a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z" />
+                </svg>
+                <span>Draw Constellation</span>
+              </button>
+              <button type="button" id="add-galaxy-star-btn" class="btn-crimson edit-only">
+                <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span>Add Star Memory</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="galaxy-connect-bar" class="galaxy-connect-bar" role="status" aria-live="polite" hidden>
+            <span id="galaxy-connect-status" class="galaxy-connect-status">
+              Click any star to start a glowing constellation line.
+            </span>
+            <div class="galaxy-connect-actions">
+              <button type="button" id="galaxy-clear-lines-btn" class="btn-subtle btn-sm">Clear Lines</button>
+              <button type="button" id="galaxy-connect-done-btn" class="btn-rose-solid btn-sm">Done</button>
+            </div>
+          </div>
+
+          <div class="galaxy-viewport" id="galaxy-viewport">
+            <canvas id="galaxy-canvas" class="galaxy-canvas" aria-hidden="true"></canvas>
+            <div id="galaxy-stars-layer" class="galaxy-stars-layer" aria-label="Interactive memory constellation"></div>
+          </div>
+
+          <div id="galaxy-detail-panel" class="galaxy-detail-panel" aria-live="polite">
+            <p class="galaxy-detail-placeholder">Select a glowing star above to open its memory.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MUSIC ROOM -->
+      <section id="music-room" class="section-block section-music-room">
+        <div class="container container-narrow">
+          <div class="section-header section-header-centered">
+            <p class="section-eyebrow">Chapter IV · Music Room</p>
+            <h2 id="music-room-heading" class="section-title">Our Midnight Music Room</h2>
+            <p id="music-room-subheading" class="section-lead">
+              Drop the needle on our song, adjust the sound, or upload a soundtrack that belongs solely to us.
+            </p>
+          </div>
+
+          <div class="music-room-video-stage" id="music-room-video-stage">
+            <div class="music-video-frame" id="music-video-frame">
+              <video
+                id="room-video-el"
+                class="room-video-el"
+                playsinline
+                loop
+                muted
+                preload="metadata"
+                hidden
+              ></video>
+
+              <div id="room-video-empty" class="room-video-empty">
+                <svg class="room-video-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <h3 class="room-video-empty-title">Add a Video While the Music Plays</h3>
+                <p class="room-video-empty-text">
+                  Upload a favorite video clip together to play automatically in sync with your soundtrack.
+                </p>
+                <label for="room-video-upload" class="btn-outline-rose btn-sm">
+                  Upload Video Clip
+                </label>
+              </div>
+
+              <div class="room-video-scrim" aria-hidden="true"></div>
+
+              <div id="room-video-bar" class="room-video-bar" hidden>
+                <span id="room-video-label" class="room-video-label">Now Playing Clip</span>
+                <div class="room-video-bar-actions">
+                  <button type="button" id="room-video-mute-btn" class="btn-subtle btn-sm" aria-pressed="true">
+                    Video Sound: Off
+                  </button>
+                  <label for="room-video-upload" class="btn-outline-rose btn-sm">
+                    Replace
+                  </label>
+                  <button type="button" id="room-video-remove-btn" class="btn-subtle btn-sm">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+            <input type="file" id="room-video-upload" accept="video/*" hidden />
+          </div>
+
+          <div class="music-room-card">
+            <div class="turntable-stage">
+              <div class="turntable-platter">
+                <div class="vinyl-disc vinyl-disc-lg" id="room-vinyl-disc" aria-hidden="true">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-label vinyl-label-lg">
+                    <span class="vinyl-spindle"></span>
+                  </div>
+                </div>
+                <div class="turntable-arm" id="room-turntable-arm" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="music-room-controls">
+              <p class="music-room-eyebrow">Now Playing</p>
+              <h3 id="room-song-title" class="music-room-title">Midnight Nocturne (Ambient)</h3>
+              <p id="room-song-dedication" class="music-room-dedication">
+                For every quiet evening when a single song says everything my heart cannot.
+              </p>
+
+              <div class="music-room-scrub-row">
+                <span id="room-current-time" class="meta-text tabular-nums">0:00</span>
+                <input
+                  type="range"
+                  id="room-seek-slider"
+                  class="room-seek-slider"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Track progress"
+                />
+                <span id="room-duration-time" class="meta-text tabular-nums">0:00</span>
+              </div>
+
+              <div class="music-room-action-row">
+                <div class="music-transport-group">
+                  <button type="button" id="room-prev-track-btn" class="btn-subtle btn-sm" aria-label="Previous song" title="Previous song">
+                    <svg class="icon-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                    </svg>
+                  </button>
+                  <button type="button" id="room-play-btn" class="btn-crimson">
+                    Play Song
+                  </button>
+                  <button type="button" id="room-next-track-btn" class="btn-subtle btn-sm" aria-label="Next song" title="Next song">
+                    <svg class="icon-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z" />
+                    </svg>
+                  </button>
+                </div>
+                <label for="room-music-upload" class="btn-outline-rose">
+                  Add Songs
+                </label>
+                <input type="file" id="room-music-upload" accept="audio/*" multiple hidden />
+
+                <div class="music-room-volume">
+                  <button type="button" id="room-mute-btn" class="btn-subtle btn-sm">Mute</button>
+                  <input
+                    type="range"
+                    id="room-volume-slider"
+                    class="music-volume-slider"
+                    min="0"
+                    max="1"
+                    step="0.02"
+                    value="0.7"
+                    aria-label="Music Room volume"
+                  />
+                </div>
+              </div>
+
+              <div class="room-playlist-wrap" id="room-playlist-wrap">
+                <div class="room-playlist-head">
+                  <span class="ambient-sound-label">Playlist Queue</span>
+                  <span id="room-playlist-count" class="meta-text">Ambient Default</span>
+                </div>
+                <ul id="room-playlist-list" class="room-playlist-list" aria-label="Song playlist"></ul>
+              </div>
+
+              <div class="ambient-sound-selector-row">
+                <span class="ambient-sound-label">Ambient Sound Effects:</span>
+                <div class="ambient-sound-buttons" role="group" aria-label="Ambient sound effects">
+                  <button type="button" class="btn-subtle btn-sm ambient-effect-btn is-active" data-effect="none">Off</button>
+                  <button type="button" class="btn-subtle btn-sm ambient-effect-btn" data-effect="rain">Gentle Rainfall</button>
+                  <button type="button" class="btn-subtle btn-sm ambient-effect-btn" data-effect="fireplace">Warm Fireplace</button>
+                </div>
+              </div>
+
+              <div class="music-room-edit-wrap edit-only">
+                <button type="button" id="edit-music-dedication-btn" class="btn-edit-inline">
+                  Edit Song Title &amp; Dedication
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LOVE LETTER EXPERIENCE -->
+      <section id="letter" class="section-block section-letter">
+        <canvas id="letter-dust-canvas" class="reasons-dust-canvas" aria-hidden="true"></canvas>
+        <div class="container container-narrow">
+          <div class="section-header section-header-centered">
+            <p class="section-eyebrow">Chapter V · Written For You</p>
+            <h2 id="letter-heading" class="section-title">A Letter Sealed in Crimson</h2>
+            <p id="letter-subheading" class="section-lead">
+              Break the wax seal to unfold the words kept closest to my heart.
+            </p>
+          </div>
+
+          <div class="envelope-stage">
+            <div class="envelope-wrapper" id="envelope-wrapper">
+              <div class="envelope-back"></div>
+
+              <article class="letter-paper" id="letter-paper" aria-label="Love Letter">
+                <div class="letter-paper-inner">
+                  <p id="letter-salutation" class="letter-salutation"></p>
+                  <div id="letter-typed-body" class="letter-body" aria-live="polite"></div>
+                  <p id="letter-signature" class="letter-signature"></p>
+                </div>
+              </article>
+
+              <div class="envelope-front"></div>
+              <div class="envelope-flap" id="envelope-flap"></div>
+
+              <button
+                type="button"
+                id="wax-seal-btn"
+                class="wax-seal-btn"
+                aria-label="Break wax seal and open love letter"
+                aria-expanded="false"
+              >
+                <svg class="wax-seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#D92B4B" />
+                      <stop offset="55%" stop-color="#8B0E24" />
+                      <stop offset="100%" stop-color="#4A0412" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M50 4 C62 3, 72 9, 81 17 C90 25, 96 36, 95 49 C96 62, 89 74, 80 83 C71 91, 61 97, 49 95 C36 97, 25 90, 17 81 C8 72, 4 61, 5 49 C4 36, 10 25, 19 16 C27 8, 38 4, 50 4 Z"
+                    fill="url(#waxGrad)"
+                    stroke="#E5B9A8"
+                    stroke-opacity="0.45"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="50" cy="50" r="32" fill="none" stroke="#36020B" stroke-opacity="0.55" stroke-width="2" />
+                  <circle cx="50" cy="50" r="29" fill="none" stroke="#E5B9A8" stroke-opacity="0.3" stroke-width="1" />
+                  <path
+                    d="M50 66 C50 66 34 55.6 34 44.3 C34 39.2 38 35.5 42.8 35.5 C45.8 35.5 48.4 37.1 50 39.6 C51.6 37.1 54.2 35.5 57.2 35.5 C62 35.5 66 39.2 66 44.3 C66 55.6 50 66 50 66 Z"
+                    fill="#F4D7CA"
+                    fill-opacity="0.88"
+                  />
+                  <path class="wax-crack-line" d="M25 22 L46 47 L38 62 L58 84" fill="none" stroke="#F8DFD4" stroke-width="2" stroke-linecap="round" />
+                  <path class="wax-crack-line wax-crack-branch-a" d="M46 47 L72 34 L82 26" fill="none" stroke="#F8DFD4" stroke-width="1.4" stroke-linecap="round" />
+                  <path class="wax-crack-line wax-crack-branch-b" d="M38 62 L18 68" fill="none" stroke="#F8DFD4" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+                <span class="wax-seal-hint">Click to Break Seal</span>
+              </button>
+            </div>
+
+            <div class="letter-controls">
+              <button type="button" id="replay-letter-btn" class="btn-outline-rose" hidden>
+                Replay Typewriter
+              </button>
+              <button type="button" id="skip-typewriter-btn" class="btn-subtle" hidden>
+                Reveal Full Letter
+              </button>
+              <button type="button" id="close-envelope-btn" class="btn-subtle" hidden>
+                Fold Envelope
+              </button>
+              <button type="button" id="edit-letter-btn" class="btn-edit-inline edit-only">
+                Edit Love Letter
+              </button>
+            </div>
+          </div>
+
+          <!-- Partner Love-Note Replies & One-Tap Thinking of You Ping -->
+          <div class="letter-replies-card" id="letter-replies-card">
+            <div class="letter-replies-header">
+              <div>
+                <p class="letter-replies-eyebrow">Live Keepsake Exchange</p>
+                <h3 class="letter-replies-title">Love-Note Replies</h3>
+              </div>
+              <button type="button" id="letter-thinking-btn" class="btn-thinking-ping">
+                <span aria-hidden="true">♥</span>
+                <span>Thinking of You</span>
+              </button>
+            </div>
+
+            <div id="letter-replies-list" class="letter-replies-list" aria-live="polite">
+              <p class="letter-replies-empty">No replies yet — leave a little note below.</p>
+            </div>
+
+            <form id="letter-reply-form" class="letter-reply-form">
+              <div class="letter-reply-row">
+                <input
+                  type="text"
+                  id="reply-author-input"
+                  class="letter-reply-author"
+                  maxlength="48"
+                  placeholder="Your name"
+                  aria-label="Your name"
+                  required
+                />
+                <input
+                  type="text"
+                  id="reply-text-input"
+                  class="letter-reply-text"
+                  maxlength="500"
+                  placeholder="Write a sweet reply back..."
+                  aria-label="Reply message"
+                  required
+                />
+                <button type="submit" class="btn-crimson btn-sm">Send Note</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Daily Couple Prompt Synced Between Both Devices -->
+          <div class="daily-prompt-card" id="daily-prompt-card">
+            <div class="daily-prompt-header">
+              <div>
+                <p class="letter-replies-eyebrow">Question of the Day</p>
+                <h3 class="letter-replies-title">Daily Couple Prompt</h3>
+              </div>
+              <div class="daily-prompt-controls">
+                <button type="button" id="prompt-prev-day-btn" class="btn-subtle btn-sm" aria-label="Previous day prompt">‹ Prev</button>
+                <span id="prompt-date-label" class="meta-text tabular-nums">Today</span>
+                <button type="button" id="prompt-next-day-btn" class="btn-subtle btn-sm" aria-label="Next day prompt">Next ›</button>
+              </div>
+            </div>
+
+            <p id="daily-prompt-question" class="daily-prompt-question"></p>
+
+            <div id="daily-prompt-answers" class="daily-prompt-answers" aria-live="polite"></div>
+
+            <form id="daily-prompt-form" class="daily-prompt-form">
+              <div class="daily-prompt-row">
+                <input
+                  type="text"
+                  id="prompt-author-input"
+                  class="letter-reply-author"
+                  maxlength="48"
+                  placeholder="Your name"
+                  aria-label="Your name"
+                  required
+                />
+                <input
+                  type="text"
+                  id="prompt-answer-input"
+                  class="letter-reply-text"
+                  maxlength="420"
+                  placeholder="Share today's answer with each other..."
+                  aria-label="Your answer to today's prompt"
+                  required
+                />
+                <button type="submit" class="btn-crimson btn-sm">Save Answer</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. SECRET MESSAGE -->
+      <section id="secret" class="section-block section-secret">
+        <canvas id="secret-dust-canvas" class="reasons-dust-canvas" aria-hidden="true"></canvas>
+        <div class="container container-narrow">
+          <div class="secret-stage">
+            <p class="section-eyebrow">Chapter VI · Secret Anniversary Vault</p>
+            <h2 class="section-title">One Last Thing Kept in the Dark</h2>
+            <p class="section-lead">
+              Press and hold the couple&rsquo;s touch scanner below to unlock the secret anniversary note kept solely for us.
+            </p>
+
+            <div class="secret-vault" id="secret-vault">
+              <button
+                type="button"
+                id="secret-reveal-btn"
+                class="fingerprint-vault-btn"
+                aria-expanded="false"
+                aria-label="Press and hold to scan fingerprint and unlock secret anniversary note"
+              >
+                <svg class="vault-progress-svg" viewBox="0 0 180 180" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="vaultRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFE0CE" />
+                      <stop offset="50%" stop-color="#F47692" />
+                      <stop offset="100%" stop-color="#C41A3A" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="vault-ring-track" cx="90" cy="90" r="80" />
+                  <circle class="vault-ring-fill" id="vault-ring-fill" cx="90" cy="90" r="80" />
+                </svg>
+
+                <span class="fingerprint-pulse-ring" aria-hidden="true"></span>
+                <span class="fingerprint-pulse-ring ring-2" aria-hidden="true"></span>
+                <span class="fingerprint-scan-line" aria-hidden="true"></span>
+
+                <svg class="fingerprint-glyph" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                  <path d="M50 14c-19 0-34 15-34 34 0 11 4 21 11 29" opacity="0.45" />
+                  <path d="M50 14c19 0 34 15 34 34 0 8-2 15-6 22" opacity="0.45" />
+                  <path d="M50 23c-14 0-25 11-25 25 0 12 4 23 11 32" opacity="0.72" />
+                  <path d="M50 23c14 0 25 11 25 25 0 10-3 19-9 27" opacity="0.72" />
+                  <path d="M50 32c-9 0-16 7-16 16 0 13 5 24 14 34" />
+                  <path d="M50 32c9 0 16 7 16 16 0 10-3 19-10 27" />
+                  <path d="M43 48c0-4 3-7 7-7s7 3 7 7c0 12-3 22-9 31" />
+                  <path d="M50 48c0 9-2 16-6 22" />
+                </svg>
+
+                <span class="fingerprint-heart-badge" aria-hidden="true">♥</span>
+              </button>
+
+              <div class="vault-status-wrap">
+                <p id="vault-status-text" class="vault-status-text" aria-live="polite">
+                  Press &amp; hold to scan
+                </p>
+                <p id="vault-progress-pct" class="vault-progress-pct tabular-nums">0%</p>
+              </div>
+            </div>
+
+            <div class="secret-trigger-row">
+              <button type="button" id="edit-secret-btn" class="btn-edit-inline edit-only">
+                Edit Secret Message
+              </button>
+            </div>
+
+            <div id="secret-card" class="secret-card" hidden>
+              <p class="secret-card-eyebrow">Vault Unlocked · Private Anniversary Note</p>
+              <h3 id="secret-title" class="secret-card-title"></h3>
+              <p id="secret-body" class="secret-card-body"></p>
+              <button type="button" id="secret-hide-btn" class="btn-subtle">
+                Lock Vault Again
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. SPECIAL SURPRISE ENDING -->
+      <section id="ending" class="section-block section-ending">
+        <canvas id="ending-petals-canvas" class="ending-petals-canvas" aria-hidden="true"></canvas>
+        <div class="container container-narrow">
+          <div class="ending-stage">
+            <div class="ending-heart-emblem" aria-hidden="true">
+              <span class="ending-heart-halo"></span>
+              <span class="ending-heart-halo halo-2"></span>
+              <svg class="ending-heart-svg" viewBox="0 0 120 110">
+                <defs>
+                  <radialGradient id="endingHeartGrad" cx="35%" cy="30%" r="72%">
+                    <stop offset="0%" stop-color="#f23c5c" />
+                    <stop offset="55%" stop-color="#a31530" />
+                    <stop offset="100%" stop-color="#480412" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M60 98 C60 98 12 67 12 34 C12 18 24 8 38 8 C48 8 56 14 60 22 C64 14 72 8 82 8 C96 8 108 18 108 34 C108 67 60 98 60 98 Z"
+                  fill="url(#endingHeartGrad)"
+                  stroke="#f0c9b8"
+                  stroke-width="1.8"
+                />
+              </svg>
+            </div>
+
+            <p class="section-eyebrow">Final Scene · Always</p>
+            <h2 id="ending-title" class="ending-title">In Every Lifetime, Still You</h2>
+            <p id="ending-message" class="ending-message">
+              Out of every timeline, every city, and every quiet night—my heart would still search the dark and find its way straight back to yours.
+            </p>
+
+            <div class="ending-actions">
+              <button type="button" id="choose-again-btn" class="btn-enter-universe btn-choose-again">
+                <span>CHOOSE YOU AGAIN</span>
+                <svg class="icon-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </button>
+
+              <button type="button" id="edit-ending-btn" class="btn-edit-inline edit-only">
+                Edit Final Scene
+              </button>
+            </div>
+
+            <p id="ending-promise-banner" class="ending-promise-banner" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Side-Edge Tap Controls (Tap Left = Back, Tap Right = Next Page) -->
+    <button
+      type="button"
+      id="edge-prev-btn"
+      class="edge-nav-btn edge-nav-prev"
+      aria-label="Previous page"
+      title="Previous page (tap left)"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="edge-next-btn"
+      class="edge-nav-btn edge-nav-next"
+      aria-label="Next page"
+      title="Next page (tap right)"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+      </svg>
+    </button>
+
+    <!-- Slide-up Sticker Drawer for Drag & Drop Glowing Stickers -->
+    <aside id="sticker-drawer" class="sticker-drawer" aria-label="Sticker Drawer" hidden>
+      <div class="sticker-drawer-header">
+        <div>
+          <h3 class="sticker-drawer-title">Sticker Drawer</h3>
+          <p class="sticker-drawer-sub">Drag onto any page or tap to place · syncs live</p>
+        </div>
+        <div class="sticker-drawer-actions">
+          <button type="button" id="sticker-visibility-btn" class="btn-subtle btn-sm" title="Show or hide stickers">Hide</button>
+          <button type="button" id="sticker-clear-page-btn" class="btn-subtle btn-sm" title="Clear stickers on this chapter">Clear Page</button>
+          <button type="button" id="sticker-drawer-close-btn" class="modal-close-btn" aria-label="Close sticker drawer">✕</button>
+        </div>
+      </div>
+      <div id="sticker-palette-grid" class="sticker-palette-grid" role="list"></div>
+    </aside>
+
+    <!-- Floating Transform Controls for Selected Placed Sticker -->
+    <div id="sticker-toolbar" class="sticker-toolbar" role="toolbar" aria-label="Edit selected sticker" hidden>
+      <button type="button" class="sticker-tool-btn" data-sticker-action="shrink" title="Smaller" aria-label="Make sticker smaller">−</button>
+      <button type="button" class="sticker-tool-btn" data-sticker-action="grow" title="Larger" aria-label="Make sticker larger">+</button>
+      <button type="button" class="sticker-tool-btn" data-sticker-action="rot-left" title="Rotate left" aria-label="Rotate sticker left">↺</button>
+      <button type="button" class="sticker-tool-btn" data-sticker-action="rot-right" title="Rotate right" aria-label="Rotate sticker right">↻</button>
+      <button type="button" class="sticker-tool-btn is-danger" data-sticker-action="delete" title="Delete sticker" aria-label="Delete sticker">✕</button>
+      <button type="button" class="sticker-tool-btn is-done" data-sticker-action="done">Done</button>
+    </div>
+
+    <!-- Quiet Footer (shown on Final Page) -->
+    <footer class="site-footer" id="site-footer" hidden>
+      <div class="footer-inner">
+        <span id="footer-brand" class="footer-brand">Our Little Universe</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="footer-note">Saved privately on this device</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <button type="button" id="footer-install-btn" class="footer-link-btn" hidden>
+          Install App
+        </button>
+        <span class="meta-sep" id="footer-install-sep" aria-hidden="true" hidden>·</span>
+        <span class="meta-sep footer-edit-sep" aria-hidden="true">·</span>
+        <button type="button" id="footer-edit-trigger" class="footer-link-btn">
+          Owner Dashboard
+        </button>
+      </div>
+    </footer>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+      <div class="lightbox-dialog">
+        <button type="button" id="lightbox-close" class="modal-close-btn" aria-label="Close photo viewer">
+          ✕
+        </button>
+        <div class="lightbox-media-wrap">
+          <button type="button" id="lightbox-prev" class="lightbox-nav-btn" aria-label="Previous photo">‹</button>
+          <img id="lightbox-img" src="" alt="" class="lightbox-img" referrerpolicy="no-referrer" />
+          <button type="button" id="lightbox-next" class="lightbox-nav-btn" aria-label="Next photo">›</button>
+        </div>
+        <div class="lightbox-details">
+          <div class="lightbox-top-meta">
+            <p id="lightbox-date" class="lightbox-date"></p>
+            <div class="lightbox-slideshow-controls">
+              <span id="lightbox-counter" class="meta-text tabular-nums">1 / 1</span>
+              <button type="button" id="lightbox-slideshow-btn" class="btn-outline-rose btn-sm" aria-pressed="false">
+                Play Slideshow
+              </button>
+            </div>
+          </div>
+          <div class="lightbox-progress-track" id="lightbox-progress-track" hidden>
+            <div class="lightbox-progress-fill" id="lightbox-progress-fill"></div>
+          </div>
+          <div class="lightbox-footer-row">
+            <div>
+              <h3 id="lightbox-caption" class="lightbox-caption"></h3>
+              <p id="lightbox-description" class="lightbox-description"></p>
+            </div>
+            <button type="button" id="lightbox-heart-btn" class="memory-heart-btn" aria-pressed="false" aria-label="Heart this memory">
+              <span class="memory-heart-glyph" aria-hidden="true">♡</span>
+              <span id="lightbox-heart-count" class="tabular-nums">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Password Unlock Modal -->
+    <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+      <div class="confirm-modal-dialog">
+        <div class="editor-modal-header">
+          <h3 id="auth-modal-title" class="editor-modal-title">Owner Dashboard Lock</h3>
+          <button type="button" id="close-auth-modal-btn" class="modal-close-btn" aria-label="Close unlock prompt">✕</button>
+        </div>
+        <form id="auth-unlock-form" class="modal-form">
+          <p class="field-helper" id="auth-passcode-hint">
+            Enter your owner passcode to unlock editing. Initial default passcode: <strong>1129</strong> (you can change it inside Security).
+          </p>
+          <label class="field-label">
+            <span>Owner Passcode</span>
+            <input type="password" id="auth-passcode-input" autocomplete="current-password" required placeholder="Enter passcode" />
+          </label>
+          <p id="auth-error-msg" class="auth-error-msg" hidden>Incorrect passcode. Please try again.</p>
+          <div class="modal-actions-end">
+            <button type="button" id="cancel-auth-btn" class="btn-subtle">Cancel</button>
+            <button type="submit" class="btn-crimson">Unlock Owner Mode</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Advanced Owner Dashboard Drawer -->
+    <aside id="studio-drawer" class="studio-drawer" role="dialog" aria-modal="true" aria-labelledby="studio-drawer-title" hidden>
+      <div class="studio-drawer-header">
+        <h2 id="studio-drawer-title" class="studio-drawer-title">Owner Dashboard</h2>
+        <button type="button" id="close-studio-btn" class="modal-close-btn" aria-label="Close dashboard">✕</button>
+      </div>
+
+      <!-- Segmented Tabs -->
+      <div class="studio-tabs" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="studio-tab is-active" data-studio-tab="identity" role="tab" aria-selected="true">Text &amp; Intro</button>
+        <button type="button" class="studio-tab" data-studio-tab="content" role="tab" aria-selected="false">Content</button>
+        <button type="button" class="studio-tab" data-studio-tab="theme" role="tab" aria-selected="false">Theme &amp; Fonts</button>
+        <button type="button" class="studio-tab" data-studio-tab="media" role="tab" aria-selected="false">Media &amp; FX</button>
+        <button type="button" class="studio-tab" data-studio-tab="data" role="tab" aria-selected="false">Backup &amp; Lock</button>
+      </div>
+
+      <div class="studio-drawer-body">
+        <form id="studio-settings-form" class="studio-form">
+          <!-- TAB 1: IDENTITY, INTRO, GIFT, TIMER, ENDING -->
+          <div class="studio-tab-panel" data-studio-panel="identity">
+            <fieldset class="studio-fieldset">
+              <legend>Website Identity &amp; Opening</legend>
+              <label class="field-label">
+                <span>Website Title</span>
+                <input type="text" id="set-site-title" maxlength="60" required />
+              </label>
+              <label class="field-label">
+                <span>Opening Kicker</span>
+                <input type="text" id="set-hero-kicker" maxlength="80" />
+              </label>
+              <label class="field-label">
+                <span>Hero Main Headline</span>
+                <input type="text" id="set-hero-title" maxlength="80" required />
+              </label>
+              <label class="field-label">
+                <span>Hero Subtitle</span>
+                <textarea id="set-hero-subtitle" rows="2" maxlength="220"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Cinematic Introduction Curtain</legend>
+              <label class="field-checkbox">
+                <input type="checkbox" id="set-show-cinema-intro" />
+                <span>Show black-to-burgundy intro screen on open</span>
+              </label>
+              <label class="field-label">
+                <span>Typewriter Intro Message</span>
+                <textarea id="set-intro-typewriter" rows="2" maxlength="240"></textarea>
+              </label>
+              <label class="field-label">
+                <span>Intro Enter Button Label</span>
+                <input type="text" id="set-intro-btn-label" maxlength="40" />
+              </label>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Live Relationship Timer</legend>
+              <label class="field-label">
+                <span>Anniversary Date &amp; Time</span>
+                <input type="datetime-local" id="set-anniversary-date" required />
+              </label>
+              <label class="field-label">
+                <span>Timer Heading</span>
+                <input type="text" id="set-timer-label" maxlength="60" />
+              </label>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Special Surprise Ending</legend>
+              <label class="field-label">
+                <span>Finale Headline</span>
+                <input type="text" id="set-ending-title" maxlength="90" />
+              </label>
+              <label class="field-label">
+                <span>Final Romantic Message</span>
+                <textarea id="set-ending-message" rows="3" maxlength="400"></textarea>
+              </label>
+              <label class="field-label">
+                <span>"CHOOSE YOU AGAIN" Promise Reveal</span>
+                <input type="text" id="set-ending-promise" maxlength="140" />
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- TAB 2: CONTENT & MEMORIES MANAGER -->
+          <div class="studio-tab-panel" data-studio-panel="content" hidden>
+            <fieldset class="studio-fieldset">
+              <legend>Manage Interactive Sections</legend>
+              <p class="field-helper">Jump directly to manage photos, envelopes, galaxy stars, or letters.</p>
+              <div class="studio-quick-grid">
+                <button type="button" class="btn-outline-rose btn-sm" id="dash-upload-photos-btn">Upload Polaroid Photos</button>
+                <button type="button" class="btn-outline-rose btn-sm" id="dash-add-reason-btn">Add Reason Envelope</button>
+                <button type="button" class="btn-outline-rose btn-sm" id="dash-add-star-btn">Add Galaxy Star</button>
+                <button type="button" class="btn-outline-rose btn-sm" id="dash-edit-letter-btn">Edit Love Letter</button>
+                <button type="button" class="btn-outline-rose btn-sm" id="dash-edit-secret-btn">Edit Secret Note</button>
+                <button type="button" class="btn-outline-rose btn-sm" id="dash-edit-music-btn">Music Dedication</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Section Titles &amp; Subtitles</legend>
+              <label class="field-label">
+                <span>Gallery Heading</span>
+                <input type="text" id="set-gallery-heading" maxlength="80" />
+              </label>
+              <label class="field-label">
+                <span>Gallery Subtitle</span>
+                <textarea id="set-gallery-subheading" rows="2" maxlength="220"></textarea>
+              </label>
+              <label class="field-label">
+                <span>Reasons Heading</span>
+                <input type="text" id="set-reasons-heading" maxlength="80" />
+              </label>
+              <label class="field-label">
+                <span>Reasons Subtitle</span>
+                <textarea id="set-reasons-subheading" rows="2" maxlength="220"></textarea>
+              </label>
+              <label class="field-label">
+                <span>Galaxy Heading</span>
+                <input type="text" id="set-galaxy-heading" maxlength="80" />
+              </label>
+              <label class="field-label">
+                <span>Galaxy Subtitle</span>
+                <textarea id="set-galaxy-subheading" rows="2" maxlength="220"></textarea>
+              </label>
+              <label class="field-label">
+                <span>Music Room Heading</span>
+                <input type="text" id="set-music-room-heading" maxlength="80" />
+              </label>
+              <label class="field-label">
+                <span>Love Letter Heading</span>
+                <input type="text" id="set-letter-heading" maxlength="80" />
+              </label>
+              <label class="field-label">
+                <span>Love Letter Subtitle</span>
+                <textarea id="set-letter-subheading" rows="2" maxlength="220"></textarea>
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- TAB 3: COLORS & FONTS -->
+          <div class="studio-tab-panel" data-studio-panel="theme" hidden>
+            <fieldset class="studio-fieldset">
+              <legend>Romantic Color Palette</legend>
+              <label class="field-label">
+                <span>Theme Mood Preset</span>
+                <select id="set-theme-preset">
+                  <option value="crimson-noir">Crimson Noir (Obsidian &amp; Deep Red)</option>
+                  <option value="velvet-rose">Velvet Rose (Burgundy &amp; Soft Blush)</option>
+                  <option value="midnight-bordeaux">Midnight Bordeaux (Wine &amp; Champagne)</option>
+                  <option value="ruby-gold">Ruby &amp; Rose Gold (Warm Candlelight)</option>
+                </select>
+              </label>
+              <div class="color-picker-row">
+                <label class="field-label">
+                  <span>Primary Crimson Accent</span>
+                  <input type="color" id="set-accent-color" class="color-swatch-input" />
+                </label>
+                <label class="field-label">
+                  <span>Rose-Gold Highlight</span>
+                  <input type="color" id="set-rose-gold-color" class="color-swatch-input" />
+                </label>
+              </div>
+              <label class="field-label" style="margin-top: 1rem;">
+                <span>Time-of-Day Lighting Atmosphere</span>
+                <select id="set-lighting-preset">
+                  <option value="auto">Auto (Follow Local Time)</option>
+                  <option value="dawn">Dawn &amp; Soft Rose</option>
+                  <option value="golden">Golden Afternoon</option>
+                  <option value="sunset">Sunset Warmth</option>
+                  <option value="starry">Starry Midnight (Romantic Dark)</option>
+                  <option value="obsidian">Obsidian Deep Noir</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Typography Pairings</legend>
+              <label class="field-label">
+                <span>Display &amp; Romantic Serif Font</span>
+                <select id="set-display-font">
+                  <option value="Cormorant Garamond">Cormorant Garamond (Cinematic)</option>
+                  <option value="Playfair Display">Playfair Display (Editorial)</option>
+                  <option value="Cinzel">Cinzel (Classic Film Title)</option>
+                  <option value="Bodoni Moda">Bodoni Moda (High Fashion)</option>
+                  <option value="Fraunces">Fraunces (Warm Storytelling)</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>Body Reading Font</span>
+                <select id="set-body-font">
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans (Clean Modern)</option>
+                  <option value="DM Sans">DM Sans (Soft Geometric)</option>
+                  <option value="Lora">Lora (Literary Serif)</option>
+                  <option value="Source Serif 4">Source Serif 4 (Bookish)</option>
+                </select>
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- TAB 4: ANIMATIONS, BACKGROUNDS & MUSIC -->
+          <div class="studio-tab-panel" data-studio-panel="media" hidden>
+            <fieldset class="studio-fieldset">
+              <legend>Atmospheric Animations</legend>
+              <label class="field-checkbox">
+                <input type="checkbox" id="set-anim-petals" />
+                <span>Falling crimson rose petals</span>
+              </label>
+              <label class="field-checkbox">
+                <input type="checkbox" id="set-anim-stars" />
+                <span>Glowing rose-gold starfield particles</span>
+              </label>
+              <label class="field-checkbox">
+                <input type="checkbox" id="set-anim-hearts" />
+                <span>Floating glowing hearts</span>
+              </label>
+              <label class="field-checkbox">
+                <input type="checkbox" id="set-float-hero-polaroids" />
+                <span>Float uploaded Polaroids across hero background</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Background Images</legend>
+              <div class="bg-upload-row">
+                <div>
+                  <p class="field-subhead">Opening Hero Backdrop</p>
+                  <div class="inline-btn-group">
+                    <label for="hero-bg-upload" class="btn-outline-rose btn-sm">Replace Photo</label>
+                    <input type="file" id="hero-bg-upload" accept="image/*" hidden />
+                    <button type="button" id="reset-hero-bg-btn" class="btn-subtle btn-sm">Reset Default</button>
+                  </div>
+                </div>
+                <div>
+                  <p class="field-subhead">Ambient Page Background</p>
+                  <div class="inline-btn-group">
+                    <label for="page-bg-upload" class="btn-outline-rose btn-sm">Upload Photo</label>
+                    <input type="file" id="page-bg-upload" accept="image/*" hidden />
+                    <button type="button" id="reset-page-bg-btn" class="btn-subtle btn-sm">Clear</button>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Music Room Track</legend>
+              <p class="field-helper" id="studio-song-status">Current: Ambient Nocturne</p>
+              <div class="inline-btn-group">
+                <label for="studio-music-upload" class="btn-outline-rose btn-sm">Upload Audio File</label>
+                <input type="file" id="studio-music-upload" accept="audio/*" hidden />
+                <button type="button" id="reset-music-btn" class="btn-subtle btn-sm">Use Ambient Default</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="studio-fieldset">
+              <legend>Music Room Video</legend>
+              <p class="field-helper" id="studio-video-status">Current: No video uploaded</p>
+              <div class="inline-btn-group">
+                <label for="studio-video-upload" class="btn-outline-rose btn-sm">Upload Video Clip</label>
+                <input type="file" id="studio-video-upload" accept="video/*" hidden />
+                <button type="button" id="reset-video-btn" class="btn-subtle btn-sm">Remove Video</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <button type="submit" id="studio-save-btn" class="btn-crimson btn-full">Save All Owner Settings</button>
+        </form>
+
+        <!-- TAB 5: BACKUP & PASSWORD SECURITY (Outside settings form to prevent nested forms) -->
+        <div class="studio-tab-panel" data-studio-panel="data" hidden>
+          <section class="studio-fieldset">
+            <h3 class="studio-subhead">Partner Real-Time Cloud Sync</h3>
+            <p class="field-helper">
+              Enter a shared secret couple room code (no login required) to keep your settings, story, reasons, galaxy stars, custom albums, love letter, and secret note synced live across devices.
+            </p>
+            <div class="studio-form">
+              <label class="field-label">
+                <span>Secret Couple Room Code</span>
+                <input
+                  type="text"
+                  id="sync-room-code-input"
+                  minlength="4"
+                  maxlength="48"
+                  autocomplete="off"
+                  placeholder="e.g. baobei-1129-stars"
+                />
+              </label>
+              <p class="field-helper" id="sync-status-text">Connecting to Firebase cloud storage…</p>
+              <div class="inline-btn-group">
+                <button type="button" id="sync-connect-btn" class="btn-crimson btn-sm">Connect &amp; Sync</button>
+                <button type="button" id="sync-push-now-btn" class="btn-outline-rose btn-sm" hidden>Push Local Changes</button>
+                <button type="button" id="sync-copy-link-btn" class="btn-outline-rose btn-sm" hidden>Copy Invite Link</button>
+                <button type="button" id="sync-disconnect-btn" class="btn-subtle btn-sm" hidden>Disconnect</button>
+              </div>
+              <p class="field-helper">Note: Compressed photo previews and love-note replies sync live inside your room; videos and music files stay stored privately inside each browser.</p>
+            </div>
+          </section>
+
+          <section class="studio-fieldset">
+            <h3 class="studio-subhead">Owner Password Security</h3>
+            <p class="field-helper">Update the passcode required to open this Owner Dashboard.</p>
+            <div class="studio-form">
+              <label class="field-label">
+                <span>New Passcode (min 4 characters)</span>
+                <input type="password" id="new-owner-passcode" minlength="4" maxlength="40" placeholder="Enter new passcode" />
+              </label>
+              <div class="inline-btn-group">
+                <button type="button" id="update-passcode-btn" class="btn-outline-rose btn-sm">Update Passcode</button>
+                <button type="button" id="lock-dashboard-btn" class="btn-subtle btn-sm">Lock Owner Mode</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="studio-fieldset">
+            <h3 class="studio-subhead">App Privacy Lock Screen</h3>
+            <p class="field-helper" id="app-lock-studio-status">
+              First-screen 4-digit PIN lock shown whenever the app opens (default passcode: 1129).
+            </p>
+            <div class="studio-form">
+              <label class="field-label">
+                <span>Unlock PIN or Passphrase (min 4 characters)</span>
+                <input type="password" id="app-lock-new-passcode" minlength="4" maxlength="40" placeholder="e.g. 1129 or secret word" />
+              </label>
+              <label class="field-label">
+                <span>Optional Hint</span>
+                <input type="text" id="app-lock-new-hint" maxlength="80" placeholder="e.g. The day you said yes" />
+              </label>
+              <div class="inline-btn-group">
+                <button type="button" id="app-lock-save-btn" class="btn-crimson btn-sm">Enable &amp; Save Lock</button>
+                <button type="button" id="app-lock-toggle-btn" class="btn-outline-rose btn-sm" hidden>Turn Off Lock</button>
+                <button type="button" id="app-lock-now-btn" class="btn-outline-rose btn-sm" hidden>Lock App Now</button>
+                <button type="button" id="app-lock-remove-btn" class="btn-danger-text" hidden>Remove Passphrase</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="studio-fieldset">
+            <h3 class="studio-subhead">Storage &amp; Backups</h3>
+            <p class="field-helper" id="storage-usage-text">Checking browser storage usage...</p>
+            <p class="field-helper">
+              Export all uploaded Polaroids, timeline &amp; galaxy photos, background images, music, reasons, letter, and settings into one portable file.
+            </p>
+            <div class="inline-btn-group">
+              <button type="button" id="studio-install-app-btn" class="btn-outline-rose btn-sm" hidden>
+                Install App
+              </button>
+              <button type="button" id="studio-keepsake-print-btn" class="btn-outline-rose btn-sm">
+                Print Keepsake
+              </button>
+              <button type="button" id="open-qr-from-studio-btn" class="btn-crimson btn-sm">
+                Share via Heart QR Code
+              </button>
+              <button type="button" id="export-backup-btn" class="btn-outline-rose btn-sm">
+                Export Backup (.json)
+              </button>
+              <label for="import-backup-input" class="btn-outline-rose btn-sm">
+                Import Backup (.json)
+              </label>
+              <input type="file" id="import-backup-input" accept="application/json,.json" hidden />
+            </div>
+            <div class="studio-danger-zone">
+              <button type="button" id="reset-all-btn" class="btn-danger-text">
+                Reset All Text &amp; Media to Initial State
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Heart QR Code Share Modal -->
+    <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+      <div class="editor-modal-dialog qr-modal-dialog">
+        <div class="editor-modal-header">
+          <h3 id="qr-modal-title" class="editor-modal-title">Share via Heart QR Code</h3>
+          <button type="button" id="close-qr-modal-btn" class="modal-close-btn" aria-label="Close QR modal">✕</button>
+        </div>
+        <div class="qr-modal-body">
+          <p class="field-helper">
+            Send this crimson heart QR code to your partner so they can scan it and unwrap their gift.
+          </p>
+          <div class="qr-preview-wrap">
+            <img id="heart-qr-img" class="heart-qr-img" src="" alt="Heart-shaped QR code to open this website" referrerpolicy="no-referrer" />
+          </div>
+          <label class="field-label">
+            <span>Link Encoded in QR Code</span>
+            <input type="url" id="qr-target-url" placeholder="https://..." />
+          </label>
+          <div class="modal-actions-end">
+            <button type="button" id="refresh-qr-btn" class="btn-outline-rose">Update QR</button>
+            <button type="button" id="download-qr-btn" class="btn-crimson">Download Heart QR (.png)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reusable Modal for Editing Photos, Story, Reasons, Galaxy Stars, Letter, Secret, and Quiz -->
+    <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title" hidden>
+      <div class="editor-modal-dialog">
+        <div class="editor-modal-header">
+          <h3 id="editor-modal-title" class="editor-modal-title">Edit</h3>
+          <button type="button" id="close-editor-modal-btn" class="modal-close-btn" aria-label="Close modal">✕</button>
+        </div>
+        <div id="editor-modal-body" class="editor-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Custom Non-Blocking Confirmation Modal -->
+    <div id="confirm-modal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+      <div class="confirm-modal-dialog">
+        <h3 id="confirm-modal-title" class="editor-modal-title">Are you sure?</h3>
+        <p id="confirm-modal-message" class="confirm-modal-message"></p>
+        <div class="confirm-modal-actions">
+          <button type="button" id="confirm-cancel-btn" class="btn-subtle">Cancel</button>
+          <button type="button" id="confirm-ok-btn" class="btn-crimson">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iOS Safari Add-to-Home-Screen Guide Modal -->
+    <div id="ios-install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ios-install-title" hidden>
+      <div class="confirm-modal-dialog">
+        <div class="editor-modal-header">
+          <h3 id="ios-install-title" class="editor-modal-title">Install on iPhone or iPad</h3>
+          <button type="button" id="close-ios-install-btn" class="modal-close-btn" aria-label="Close install guide">✕</button>
+        </div>
+        <p class="field-helper">
+          1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br />
+          2. Scroll down and tap <strong>Add to Home Screen</strong>.<br />
+          3. Tap <strong>Add</strong> to keep Our Little Universe right beside your apps.
+        </p>
+        <div class="modal-actions-end">
+          <button type="button" id="dismiss-ios-install-btn" class="btn-crimson btn-sm">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Printable Keepsake Poster & Memory Book Modal -->
+    <div id="keepsake-print-modal" class="modal-backdrop keepsake-print-modal" role="dialog" aria-modal="true" aria-labelledby="keepsake-modal-title" hidden>
+      <div class="keepsake-dialog">
+        <div class="keepsake-modal-bar no-print">
+          <div class="keepsake-bar-left">
+            <h3 id="keepsake-modal-title" class="editor-modal-title">Keepsake Print Studio</h3>
+            <div class="keepsake-mode-tabs" role="tablist" aria-label="Keepsake layout mode">
+              <button type="button" class="keepsake-tab-btn is-active" data-keepsake-mode="poster" role="tab" aria-selected="true">Anniversary Poster</button>
+              <button type="button" class="keepsake-tab-btn" data-keepsake-mode="book" role="tab" aria-selected="false">Memory Book</button>
+            </div>
+          </div>
+          <div class="keepsake-bar-right">
+            <button type="button" id="keepsake-print-action-btn" class="btn-crimson btn-sm">Print / Save as PDF</button>
+            <button type="button" id="close-keepsake-modal-btn" class="modal-close-btn" aria-label="Close print studio">✕</button>
+          </div>
+        </div>
+        <div class="keepsake-preview-scroll">
+          <div id="keepsake-print-sheet" class="keepsake-print-sheet"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/js/script.js"></script>
+  </body>
+</html>
